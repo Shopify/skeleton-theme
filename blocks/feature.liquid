@@ -1,0 +1,27 @@
+{% doc %}
+  Benefit tile from the design system: an icon in a tide-tint circle, then
+  the caller's short title and one line of copy.
+
+  @param {string} content - An h3 title and one <p> of copy.
+  @param {string} [icon] - Icon name from snippets/icon.liquid. Default: 'leaf'.
+
+  @example
+  {% block 'feature', icon: 'thermometer' %}
+    <h3>Steady heat</h3>
+    <p>A heater sized to the tank, with a thermometer.</p>
+  {% endblock %}
+{% enddoc %}
+
+{%- assign icon = icon | default: 'leaf' -%}
+
+<div class="wca-feature" {{ block.shopify_attributes }}>
+  <span class="wca-feature__icon">{% render 'icon', name: icon, size: 24 %}</span>
+  {{ content }}
+</div>
+
+{% schema %}
+{
+  "name": "t:general.feature",
+  "settings": []
+}
+{% endschema %}

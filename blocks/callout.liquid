@@ -1,0 +1,37 @@
+{% doc %}
+  Inline notice from the design system, with an icon matched to its tone.
+  Status colour always travels with the icon and the words.
+
+  @param {string} content - Notice body: an optional <p class="wca-callout__title"> and one <p>.
+  @param {string} [tone] - 'info' (default), 'success', 'warning' or 'danger'.
+
+  @example
+  {% block 'callout', tone: 'info' %}
+    <p class="wca-callout__title">Cycle first</p>
+    <p>Run the filter for three weeks before adding livestock.</p>
+  {% endblock %}
+{% enddoc %}
+
+{%- liquid
+  assign tone = tone | default: 'info'
+  case tone
+    when 'success'
+      assign icon = 'check'
+    when 'warning', 'danger'
+      assign icon = 'alert'
+    else
+      assign icon = 'info'
+  endcase
+-%}
+
+<div class="wca-callout wca-callout--{{ tone }}" role="{% if tone == 'danger' %}alert{% else %}note{% endif %}" {{ block.shopify_attributes }}>
+  {% render 'icon', name: icon, size: 22 %}
+  <div>{{ content }}</div>
+</div>
+
+{% schema %}
+{
+  "name": "t:general.callout",
+  "settings": []
+}
+{% endschema %}

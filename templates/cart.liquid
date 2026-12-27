@@ -1,25 +1,77 @@
 {% block 'container' %}
-  <h1>{{ 'cart.title' | t }}</h1>
+  <div class="wca-section">
+    {% block 'section-heading' %}
+      <h1>{{ 'cart.title' | t }}</h1>
+    {% endblock %}
 
-  <form action="{{ routes.cart_url }}" method="post">
-    <table>
-      {% for item in cart.items %}
-        <tr>
-          <td>
-            {% render 'image', image: item.image, url: item.url %}
-          </td>
-          <td>
-            <p>{{ item.product.title }}</p>
-            {{ 'cart.remove' | t | link_to: item.url_to_remove }}
-          </td>
-          <td>
-            <input type="text" name="updates[]" value="{{ item.quantity }}">
-            <input type="submit" value="{{ 'cart.update' | t }}">
-          </td>
-        </tr>
-      {% endfor %}
-    </table>
+    {%- if cart.item_count == 0 -%}
+      <p class="body-lg" style="margin-top: 24px; color: var(--ink-muted);">{{ 'cart.empty' | t }}</p>
+      <p style="margin-top: 24px;">
+        <a class="wca-btn wca-btn--primary" href="{{ routes.all_products_collection_url }}">
+          {{- 'cart.continue' | t -}}
+          {% render 'icon', name: 'arrow-right', size: 18, class: 'wca-icon--after' %}
+        </a>
+      </p>
+    {%- else -%}
+      <form action="{{ routes.cart_url }}" method="post">
+        <table class="wca-cart">
+          <thead>
+            <tr>
+              <th class="eyebrow" colspan="2">{{ 'cart.product' | t }}</th>
+              <th class="eyebrow">{{ 'cart.quantity' | t }}</th>
+              <th class="eyebrow">{{ 'cart.total' | t }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {%- for item in cart.items -%}
+              <tr>
+                <td class="wca-cart__img">
+                  {%- if item.image -%}
+                    {% render 'image', image: item.image, url: item.url, width: 200 %}
+                  {%- endif -%}
+                </td>
+                <td>
+                  <div class="wca-cart__meta">
+                    <a class="wca-cart__title" href="{{ item.url }}">{{ item.product.title | escape }}</a>
+                    {%- unless item.product.has_only_default_variant -%}
+                      <span class="body-sm" style="color: var(--ink-muted);">{{ item.variant.title | escape }}</span>
+                    {%- endunless -%}
+                    <span class="wca-price">{{ item.final_price | money }}</span>
+                    <a class="wca-link wca-cart__remove" href="{{ item.url_to_remove }}">{{ 'cart.remove' | t }}</a>
+                  </div>
+                </td>
+                <td>
+                  <div class="wca-step" role="group" aria-label="{{ 'products.quantity' | t }}" data-wca-stepper>
+                    <button type="button" data-step="-1" aria-label="{{ 'products.decrease' | t }}">
+                      {%- render 'icon', name: 'minus', size: 16 -%}
+                    </button>
+                    <input type="number" name="updates[]" value="{{ item.quantity }}" min="0" inputmode="numeric" aria-label="{{ 'products.quantity' | t }}">
+                    <button type="button" data-step="1" aria-label="{{ 'products.increase' | t }}">
+                      {%- render 'icon', name: 'plus', size: 16 -%}
+                    </button>
+                  </div>
+                </td>
+                <td><span class="wca-price">{{ item.final_line_price | money }}</span></td>
+              </tr>
+            {%- endfor -%}
+          </tbody>
+        </table>
 
-    <input type="submit" name="checkout" value="{{ 'cart.checkout' | t }}">
-  </form>
+        <div class="wca-cart__summary">
+          <div class="wca-cart__total">
+            <span class="eyebrow">{{ 'cart.subtotal' | t }}</span>
+            <span class="wca-price" style="font-size: 22px;">{{ cart.total_price | money }}</span>
+          </div>
+          <p class="body-sm" style="color: var(--ink-muted);">{{ 'cart.taxes_note' | t }}</p>
+          <div class="wca-cart__actions">
+            <button class="wca-btn wca-btn--outline" type="submit" name="update">{{ 'cart.update' | t }}</button>
+            <button class="wca-btn wca-btn--primary wca-btn--lg" type="submit" name="checkout">
+              {{- 'cart.checkout' | t -}}
+              {% render 'icon', name: 'arrow-right', size: 18, class: 'wca-icon--after' %}
+            </button>
+          </div>
+        </div>
+      </form>
+    {%- endif -%}
+  </div>
 {% endblock %}

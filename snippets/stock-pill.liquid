@@ -1,0 +1,32 @@
+{% doc %}
+  Shows a real stock state as an icon plus words. Never used to invent urgency.
+
+  @param {string} [status] - 'in' (default), 'low', 'out' or 'pre'.
+  @param {string} [label] - Wording that overrides the default for the status.
+
+  @example
+  {% render 'stock-pill', status: 'low', label: 'Only 3 left' %}
+{% enddoc %}
+
+{%- liquid
+  assign status = status | default: 'in'
+  case status
+    when 'low'
+      assign icon = 'alert'
+      assign default_label = 'stock.low' | t
+    when 'out'
+      assign icon = 'close'
+      assign default_label = 'stock.out' | t
+    when 'pre'
+      assign icon = 'leaf'
+      assign default_label = 'stock.pre' | t
+    else
+      assign icon = 'check'
+      assign default_label = 'stock.in' | t
+  endcase
+-%}
+
+<span class="wca-stock wca-stock--{{ status }}">
+  {%- render 'icon', name: icon, size: 16, stroke: 2 -%}
+  {{- label | default: default_label -}}
+</span>

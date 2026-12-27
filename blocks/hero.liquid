@@ -1,0 +1,52 @@
+{% doc %}
+  Home hero on surface-deep, from the design system's Hero: a caustic-light
+  overlay, the caller's headline, lead, calls to action and spec strip on
+  the left, and arch-framed artwork on the right. Shows the merchant's image
+  when one is picked, otherwise the placeholder scene. Spans the full
+  viewport inside its container.
+
+  @param {string} content - Headline column: eyebrow, h1 (wrap one phrase in
+    <em> for the lilypad highlight), lead, CTA row and optional spec strip.
+  @param {string} [tone] - Placeholder scene tone: dusk, tannin (default), tide or bone.
+
+  @example
+  {% block 'hero', tone: 'tannin' %}
+    <span class="eyebrow">...</span>
+    <h1>Still water that <em>looks after itself.</em></h1>
+  {% endblock %}
+{% enddoc %}
+
+{%- assign tone = tone | default: 'tannin' -%}
+
+<div class="wca-hero wca-on-deep full-width" {{ block.shopify_attributes }}>
+  <img class="wca-hero__caustics" src="{{ 'wca-caustics.svg' | asset_url }}" alt="" width="400" height="400">
+  <div class="wca-hero__inner">
+    <div>
+      {{ content }}
+    </div>
+    <div class="wca-hero__art wca-arch">
+      {%- if block.settings.image -%}
+        {{
+          block.settings.image
+          | image_url: width: 1000, height: 1250, crop: 'center'
+          | image_tag: loading: 'eager', fetchpriority: 'high', sizes: '(min-width: 900px) 40vw, 100vw', widths: '400, 600, 800, 1000'
+        }}
+      {%- else -%}
+        {%- render 'scene', tone: tone, id: 'hero' -%}
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:general.hero",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:labels.image"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,80 @@
+{% doc %}
+  Placeholder artwork drawn from the palette (a low sun, its ripples and a bed
+  of reeds) shown wherever product photography or hero art does not exist yet.
+
+  @param {string} [tone] - 'dusk' (default), 'tannin', 'tide' or 'bone'.
+  @param {string} id - Unique suffix for the gradient id on the page.
+
+  @example
+  {% render 'scene', tone: 'tannin', id: 'hero' %}
+{% enddoc %}
+
+{%- liquid
+  case tone
+    when 'tannin'
+      assign c0 = '#E8B98A'
+      assign c1 = '#9E3F17'
+      assign c2 = '#FBF7EE'
+      assign c3 = '#5A2410'
+    when 'tide'
+      assign c0 = '#7FC3BE'
+      assign c1 = '#0F5257'
+      assign c2 = '#F4EEE2'
+      assign c3 = '#073033'
+    when 'bone'
+      assign c0 = '#FBF7EE'
+      assign c1 = '#D3C8B2'
+      assign c2 = '#9E3F17'
+      assign c3 = '#7C7A4B'
+    else
+      assign c0 = '#17231C'
+      assign c1 = '#0A100C'
+      assign c2 = '#C9DB4A'
+      assign c3 = '#5B6B2E'
+  endcase
+  assign gradient_id = 'wca-scene-' | append: id
+-%}
+
+<svg class="wca-scene" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="{{ gradient_id }}" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="{{ c0 }}"/>
+      <stop offset="1" stop-color="{{ c1 }}"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="500" fill="url(#{{ gradient_id }})"/>
+  <circle cx="290" cy="150" r="46" fill="{{ c2 }}" opacity=".9"/>
+  {%- for k in (1..5) -%}
+    {%- liquid
+      assign rx = k | times: 34 | plus: 46
+      assign ry = rx | divided_by: 2.2
+      assign fade = k | times: 0.08
+      assign op = 0.5 | minus: fade | round: 2
+    -%}
+    <ellipse cx="290" cy="150" rx="{{ rx }}" ry="{{ ry }}" fill="none" stroke="{{ c2 }}" stroke-opacity="{{ op }}" stroke-width="1.5"/>
+  {%- endfor -%}
+  {%- for i in (0..14) -%}
+    {%- liquid
+      assign x = i | times: 37 | modulo: 11 | plus: 14
+      assign step = i | times: 26
+      assign x = x | plus: step
+      assign hh = i | times: 53 | modulo: 140 | plus: 150
+      assign l = i | times: 29 | modulo: 41 | minus: 20
+      assign lean = l | times: 0.4
+      assign half = hh | times: 0.5
+      assign mid_y = 500 | minus: half
+      assign top_y = 500 | minus: hh
+      assign x_mid = x | plus: lean
+      assign x_mid2 = x_mid | plus: 6
+      assign x_top = x | plus: l
+      assign x_end = x | plus: 8
+      assign rem = i | modulo: 2
+      if rem == 1
+        assign op = 0.85
+      else
+        assign op = 0.6
+      endif
+    -%}
+    <path d="M{{ x }} 500 Q{{ x_mid }} {{ mid_y }} {{ x_top }} {{ top_y }} Q{{ x_mid2 }} {{ mid_y }} {{ x_end }} 500Z" fill="{{ c3 }}" opacity="{{ op }}"/>
+  {%- endfor -%}
+</svg>

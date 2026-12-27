@@ -1,25 +1,21 @@
 <!doctype html>
-<html lang="{{ request.locale.iso_code }}">
+<html lang="{{ request.locale.iso_code }}" data-theme="{{ settings.color_scheme | default: 'day' }}">
   <head>
-    {% # Inlined CSS Variables %}
+    {% # Bridges the skeleton's base variables to the design tokens %}
     {% render 'css-variables' %}
 
     {% comment %}
-      Font preloading:
-      1. Preconnect to font CDN for faster connection
-      2. Preload only the critical font variant (base weight)
-      3. Additional variants load on-demand via @font-face
+      Brand fonts ship with the theme in assets/. Preload the two faces
+      the first screen needs; DM Mono loads on demand.
     {% endcomment %}
-    {% unless settings.type_primary_font.system? %}
-      <link rel="preconnect" href="https://fonts.shopifycdn.com" crossorigin>
-
-      {% comment %} Preload the base font variant for initial page render {% endcomment %}
-      {{ settings.type_primary_font | font_url | preload_tag: as: 'font', crossorigin: 'anonymous' }}
-    {% endunless %}
+    {{ 'BricolageGrotesque.woff2' | asset_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}
+    {{ 'InstrumentSans.woff2' | asset_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}
 
     {% # Load and preload the critical CSS %}
     {{ 'critical.css' | asset_url | stylesheet_tag: preload: true }}
+    {{ 'wca-tokens.css' | asset_url | stylesheet_tag: preload: true }}
     {{ 'base.css' | asset_url | stylesheet_tag }}
+    {{ 'wca.css' | asset_url | stylesheet_tag }}
 
     {% # Social, title, etc. %}
     {% render 'meta-tags' %}
@@ -39,5 +35,7 @@
     {% block 'container', tag: 'div' %}
       {% block 'footer' -%}{%- endblock %}
     {% endblock %}
+
+    <script src="{{ 'wca.js' | asset_url }}" type="module"></script>
   </body>
 </html>

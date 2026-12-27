@@ -1,0 +1,247 @@
+/*
+ * Willow Current Aquatics design tokens, copied from the design system's
+ * tokens.css. Two themes: day (default) and dusk, chosen with
+ * data-theme on <html>. Font files sit beside this file in assets/.
+ */
+:root, [data-theme="day"] {
+  --surface: #f4eee2; /* Page background. The warm bone of dried reed paper by day, blackwater at dusk. Logo marks on cream (wca-logo-primary) sit best on this. */
+  --surface-raised: #fbf7ee; /* Cards, inputs, menus and the header, one step above surface. */
+  --surface-sunk: #e9e0ce; /* Wells, table stripes, code and quiet bands below surface. */
+  --surface-deep: #121a14; /* Full-bleed dark bands (hero, footer, newsletter). Text on it uses on-deep; logo on it uses wca-lockup-on-deep. */
+  --ink: #121a14; /* Primary text and headings on surface, surface-raised and surface-sunk. */
+  --ink-muted: #4a5446; /* Secondary text, captions and metadata on surface, surface-raised and surface-sunk. */
+  --on-deep: #f4eee2; /* Text on surface-deep. */
+  --on-deep-muted: #b9c2ae; /* Secondary text on surface-deep. */
+  --line: #d3c8b2; /* Hairline dividers and card edges. Decorative; never the only boundary of a control. */
+  --line-strong: #7a7560; /* Borders of inputs, checkboxes and outlined buttons. 3:1 against surface and surface-raised. */
+  --tannin: #9e3f17; /* Primary action fill and the one loud accent: Add to cart, key links in running text on surface. The colour of tea-stained water. */
+  --tannin-hover: #7f300f; /* Hover and pressed state of tannin fills. */
+  --on-tannin: #fbf7ee; /* Text and icons on tannin fills. */
+  --tide: #0f5257;
+  --tide-tint: #d6e6e0; /* Quiet tide backgrounds: selected tab, info callout, active filter. */
+  --on-tide-tint: #0a3c40; /* Text on tide-tint. */
+  --lilypad: #c9db4a; /* Fresh highlight. Fills only: highlight chips, progress, hero accents. On surface-deep it also serves as text. Never as text on light grounds. */
+  --on-lilypad: #121a14; /* Text on lilypad fills. */
+  --reed: #7c7a4b; /* The olive of the logo illustration. Decorative strokes and illustration fills only; not for text. */
+  --mallow: #b7285a; /* Sale and limited-run flags only, as a fill with on-mallow text. */
+  --on-mallow: #fbf7ee; /* Text on mallow fills. */
+  --success: #1f6b45; /* In-stock and success text and icons on surface and surface-raised. Always paired with a check icon or the word. */
+  --success-tint: #dcebdd; /* Success callout background. */
+  --warning: #7d5200; /* Low-stock and caution text and icons on surface. Always paired with an icon or word. */
+  --warning-tint: #f6e6be; /* Warning callout background. */
+  --danger: #b3261e; /* Error text, destructive actions and out-of-stock text on surface. Always paired with an icon or word. */
+  --danger-tint: #f6dad5; /* Error callout background. */
+  --focus: #0f5257; /* Focus ring on surface, surface-raised and surface-sunk: 2px solid with a 2px offset, at least 3:1. */
+  --focus-on-deep: #c9db4a; /* Focus ring on surface-deep bands: 2px solid with a 2px offset, at least 3:1. */
+  --shadow-rest: 0 1px 2px rgba(18,26,20,0.08), 0 4px 12px rgba(18,26,20,0.06); /* Resting product cards on hover-capable devices. */
+  --shadow-lift: 0 2px 4px rgba(18,26,20,0.08), 0 12px 32px rgba(18,26,20,0.14); /* Hovered cards, sticky add-to-cart bar. */
+  --shadow-float: 0 8px 16px rgba(18,26,20,0.12), 0 32px 64px rgba(18,26,20,0.22); /* Dialogs, menus and toasts. */
+}
+[data-theme="dusk"] {
+  --surface: #0f1712;
+  --surface-raised: #17231c;
+  --surface-sunk: #0a100c;
+  --surface-deep: #060a07;
+  --ink: #f4eee2;
+  --ink-muted: #b3bba6;
+  --on-deep: #f4eee2;
+  --on-deep-muted: #a9b29d;
+  --line: #26332a;
+  --line-strong: #7e8c79;
+  --tannin: #e8895a;
+  --tannin-hover: #f2a074;
+  --on-tannin: #1a0e07;
+  --tide: #6fc1be;
+  --tide-tint: #14302f;
+  --on-tide-tint: #bfe6e2;
+  --lilypad: #c9db4a;
+  --on-lilypad: #121a14;
+  --reed: #a3a06b;
+  --mallow: #f08aae;
+  --on-mallow: #2a0a16;
+  --success: #7fd1a0;
+  --success-tint: #12291c;
+  --warning: #f2c14e;
+  --warning-tint: #2e2410;
+  --danger: #ff8f86;
+  --danger-tint: #341512;
+  --focus: #c9db4a;
+  --focus-on-deep: #c9db4a;
+  --shadow-rest: 0 4px 12px rgba(0,0,0,0.35);
+  --shadow-lift: 0 2px 4px rgba(0,0,0,0.5), 0 12px 32px rgba(0,0,0,0.55);
+  --shadow-float: 0 8px 16px rgba(0,0,0,0.6), 0 32px 64px rgba(0,0,0,0.7);
+}
+:root {
+  --space-1: 4px; /* Icon-to-text gaps, tight inline spacing. */
+  --space-2: 8px; /* Gaps inside controls and between chips. */
+  --space-3: 12px; /* Control padding (vertical) and list gaps. */
+  --space-4: 16px; /* Default gap between related elements; card padding on mobile. */
+  --space-5: 24px; /* Card padding on desktop; grid gutter. */
+  --space-6: 32px; /* Gap between groups inside a section. */
+  --space-7: 48px; /* Gap between content blocks. */
+  --space-8: 72px; /* Section padding on mobile. */
+  --space-9: 112px; /* Section padding on desktop. */
+  --space-10: 160px; /* Hero top and bottom padding on desktop. */
+  --radius-sm: 6px; /* Badges, tags, table corners. */
+  --radius-md: 12px; /* Inputs, small cards, toasts. */
+  --radius-lg: 20px; /* Cards, callouts, dialogs. */
+  --radius-xl: 36px; /* Hero panels and feature tiles. */
+  --radius-full: 9999px; /* Buttons, chips, steppers, pills. Pair with .wca-arch for the billabong arch (full top, flat bottom). */
+  --container: 1240px; /* Max content width; centre it with side gutters. */
+  --container-narrow: 760px; /* Articles, care guides and forms. */
+  --gutter: 24px; /* Side gutter on mobile; 32px from 900px up. */
+  --header-height: 72px; /* Sticky header height. */
+  --z-sticky: 100; /* Sticky header and add-to-cart bar. */
+  --z-overlay: 200; /* Menus and dropdowns. */
+  --z-modal: 300; /* Dialogs and drawers. */
+  --z-toast: 400; /* Toasts. */
+  --font-display: "Bricolage Grotesque", "Avenir Next", system-ui, sans-serif;
+  --font-sans: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --text-display-xl: 600 88px/84px var(--font-display); /* Home hero headline only. One per page, sentence case, max 3 lines. */
+  --text-display-lg: 600 64px/62px var(--font-display); /* Page titles and kit names at desktop. */
+  --text-display-md: 600 44px/46px var(--font-display); /* Section headlines. */
+  --text-heading-lg: 600 32px/36px var(--font-display); /* Sub-section headings, dialog titles. */
+  --text-heading-md: 600 24px/30px var(--font-display); /* Card titles and product names. */
+  --text-heading-sm: 600 18px/24px var(--font-display); /* Small headings, list group titles. */
+  --text-body-lg: 400 19px/30px var(--font-sans); /* Lead paragraphs and intros. */
+  --text-body: 400 16px/25px var(--font-sans); /* Default running text. */
+  --text-body-sm: 400 14px/21px var(--font-sans); /* Secondary text, table cells, helper text. */
+  --text-label: 600 14px/18px var(--font-sans); /* Buttons, field labels, tabs, nav links. */
+  --text-caption: 500 12px/16px var(--font-sans); /* Captions, legal and fine print. */
+  --text-data: 400 15px/22px var(--font-mono); /* Any measurement a customer might act on: litres, degrees, ppm, dGH, prices in tables. */
+  --text-data-sm: 400 12px/16px var(--font-mono); /* SKUs, order numbers, small readouts. */
+  --text-eyebrow: 500 12px/16px var(--font-mono); /* Eyebrows and category labels. Set uppercase with the .eyebrow class. */
+}
+.display-xl {
+  font-family: var(--font-display);
+  font-size: 88px;
+  line-height: 84px;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  font-variation-settings: 'opsz' 96;
+}
+.display-lg {
+  font-family: var(--font-display);
+  font-size: 64px;
+  line-height: 62px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  font-variation-settings: 'opsz' 96;
+}
+.display-md {
+  font-family: var(--font-display);
+  font-size: 44px;
+  line-height: 46px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  font-variation-settings: 'opsz' 72;
+}
+.heading-lg {
+  font-family: var(--font-display);
+  font-size: 32px;
+  line-height: 36px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  font-variation-settings: 'opsz' 48;
+}
+.heading-md {
+  font-family: var(--font-display);
+  font-size: 24px;
+  line-height: 30px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  font-variation-settings: 'opsz' 36;
+}
+.heading-sm {
+  font-family: var(--font-display);
+  font-size: 18px;
+  line-height: 24px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  font-variation-settings: 'opsz' 24;
+}
+.body-lg {
+  font-family: var(--font-sans);
+  font-size: 19px;
+  line-height: 30px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.body {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 25px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.body-sm {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 21px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.label {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 18px;
+  font-weight: 600;
+  letter-spacing: 0.005em;
+}
+.caption {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.data {
+  font-family: var(--font-mono);
+  font-size: 15px;
+  line-height: 22px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.data-sm {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+}
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("BricolageGrotesque.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Instrument Sans";
+  src: url("InstrumentSans.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "DM Mono";
+  src: url("DMMono-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "DM Mono";
+  src: url("DMMono-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}

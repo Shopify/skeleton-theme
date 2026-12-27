@@ -1,5 +1,120 @@
-{% block 'container' %}
-  {% block 'hello-world' %}
-    {% block 'liquid-tips', tips: ['hello_world.liquid_tips_1', 'hello_world.liquid_tips_2', 'hello_world.liquid_tips_3'] %}{% endblock %}
+{% comment %}
+  Home page, composed after the Storefront mockup in the Willow Current
+  Aquatics design system: deep hero, featured products, a sunk feature
+  band, care guidance with FAQs, and one deep call-to-action band.
+{% endcomment %}
+
+{%- liquid
+  assign featured = settings.home_collection
+  if featured == blank
+    assign featured = collections.all
+  endif
+  assign contact_url = pages.contact.url | default: featured.url
+-%}
+
+{% block 'container', tag: 'div' %}
+  {% block 'hero', tone: 'tannin' %}
+    <span class="eyebrow" style="color: var(--lilypad);">{{ 'home.hero.eyebrow' | t }}</span>
+    <h1 style="margin-top: 20px;">{{ 'home.hero.title_html' | t }}</h1>
+    <p class="wca-hero__lead">{{ 'home.hero.lead' | t }}</p>
+    <div class="wca-hero__cta">
+      <a class="wca-btn wca-btn--lilypad wca-btn--lg" href="{{ featured.url }}">
+        {{- 'home.hero.cta' | t -}}
+        {% render 'icon', name: 'arrow-right', size: 18, class: 'wca-icon--after' %}
+      </a>
+      <a class="wca-btn wca-btn--onDeepOutline wca-btn--lg" href="#how-it-works">{{ 'home.hero.cta_secondary' | t }}</a>
+    </div>
+    <div class="wca-hero__specs">
+      <div><b>{{ 'home.hero.spec_1_value' | t }}</b><span>{{ 'home.hero.spec_1_label' | t }}</span></div>
+      <div><b>{{ 'home.hero.spec_2_value' | t }}</b><span>{{ 'home.hero.spec_2_label' | t }}</span></div>
+      <div><b>{{ 'home.hero.spec_3_value' | t }}</b><span>{{ 'home.hero.spec_3_label' | t }}</span></div>
+    </div>
   {% endblock %}
+{% endblock %}
+
+{% block 'container' %}
+  <div class="wca-section">
+    {% block 'section-heading' %}
+      <span class="eyebrow wca-sh__eyebrow">{{ 'home.kits.eyebrow' | t }}</span>
+      <h2>{{ 'home.kits.title' | t }}</h2>
+      <p>{{ 'home.kits.lead' | t }}</p>
+    {% endblock %}
+
+    <div class="wca-grid wca-grid--top">
+      {%- assign tones = 'dusk,tannin,tide,bone' | split: ',' -%}
+      {%- for product in featured.products limit: 4 -%}
+        {%- assign tone_index = forloop.index0 | modulo: 4 -%}
+        {% render 'product-card', product: product, tone: tones[tone_index] %}
+      {%- endfor -%}
+    </div>
+  </div>
+{% endblock %}
+
+{% block 'container', tag: 'div' %}
+  <div class="wca-band wca-band--sunk full-width" id="how-it-works">
+    <div class="wca-grid wca-grid--features">
+      {% block 'feature', icon: 'leaf' %}
+        <h3>{{ 'home.features.plants_title' | t }}</h3>
+        <p>{{ 'home.features.plants_body' | t }}</p>
+      {% endblock %}
+      {% block 'feature', icon: 'thermometer' %}
+        <h3>{{ 'home.features.heat_title' | t }}</h3>
+        <p>{{ 'home.features.heat_body' | t }}</p>
+      {% endblock %}
+      {% block 'feature', icon: 'droplet' %}
+        <h3>{{ 'home.features.cycle_title' | t }}</h3>
+        <p>{{ 'home.features.cycle_body' | t }}</p>
+      {% endblock %}
+      {% block 'feature', icon: 'truck' %}
+        <h3>{{ 'home.features.shipping_title' | t }}</h3>
+        <p>{{ 'home.features.shipping_body' | t }}</p>
+      {% endblock %}
+    </div>
+  </div>
+{% endblock %}
+
+{% block 'container' %}
+  <div class="wca-section wca-split">
+    <div class="wca-stack">
+      {% block 'section-heading' %}
+        <span class="eyebrow wca-sh__eyebrow">{{ 'home.care.eyebrow' | t }}</span>
+        <h2>{{ 'home.care.title' | t }}</h2>
+        <p>{{ 'home.care.lead' | t }}</p>
+      {% endblock %}
+      {% block 'callout', tone: 'info' %}
+        <p class="wca-callout__title">{{ 'home.care.callout_title' | t }}</p>
+        <p>{{ 'home.care.callout_body' | t }}</p>
+      {% endblock %}
+    </div>
+
+    <div class="wca-acc">
+      <details class="wca-acc__item" open>
+        <summary class="wca-acc__btn">{{ 'home.care.faq_1_q' | t }}{% render 'icon', name: 'chevron-down', size: 22 %}</summary>
+        <div class="wca-acc__panel">{{ 'home.care.faq_1_a' | t }}</div>
+      </details>
+      <details class="wca-acc__item">
+        <summary class="wca-acc__btn">{{ 'home.care.faq_2_q' | t }}{% render 'icon', name: 'chevron-down', size: 22 %}</summary>
+        <div class="wca-acc__panel">{{ 'home.care.faq_2_a' | t }}</div>
+      </details>
+      <details class="wca-acc__item">
+        <summary class="wca-acc__btn">{{ 'home.care.faq_3_q' | t }}{% render 'icon', name: 'chevron-down', size: 22 %}</summary>
+        <div class="wca-acc__panel">{{ 'home.care.faq_3_a' | t }}</div>
+      </details>
+    </div>
+  </div>
+{% endblock %}
+
+{% block 'container', tag: 'div' %}
+  <div class="wca-band wca-on-deep full-width" style="margin-bottom: 56px;">
+    <div class="wca-cta">
+      {% block 'section-heading' %}
+        <span class="eyebrow wca-sh__eyebrow">{{ 'home.match.eyebrow' | t }}</span>
+        <h2>{{ 'home.match.title' | t }}</h2>
+      {% endblock %}
+      <a class="wca-btn wca-btn--lilypad wca-btn--lg" href="{{ contact_url }}">
+        {{- 'home.match.cta' | t -}}
+        {% render 'icon', name: 'arrow-right', size: 18, class: 'wca-icon--after' %}
+      </a>
+    </div>
+  </div>
 {% endblock %}

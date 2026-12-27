@@ -144,14 +144,29 @@ Skeleton keeps `.theme-check.yml` as a pristine
 errors in the Liquid instead of adding configuration exceptions.
 
 Current blocks: `container`, `hello-world`, `header`, `footer`,
-`liquid-tips`.
+`liquid-tips`, `hero`, `section-heading`, `feature`, `callout`.
+
+## Willow Current Aquatics design system
+
+The storefront follows the Willow Current Aquatics design system. Its tokens
+live in `assets/wca-tokens.css` (day theme by default, dusk via
+`data-theme="dusk"` on `<html>`, set by the `color_scheme` theme setting) and
+its component styles in `assets/wca.css` (`wca-` classes). The brand fonts,
+logo artwork and caustics pattern ship as files in `assets/`. Reuse the
+existing `wca-` classes and snippets (`icon`, `logo`, `scene`, `stock-pill`,
+`product-card`) before writing new CSS, and keep to the system's rules: one
+`tannin` (primary) button per view, lilypad never as text on light grounds,
+sentence case, metric values in the mono face, and never invented stock
+states.
 
 ## Theme map
 
 ```
-blocks/               container, hello-world, header, footer, liquid-tips
+blocks/               container, hello-world, header, footer, liquid-tips,
+                      hero, section-heading, feature, callout
 templates/            *.liquid page structure (no JSON templates)
 layout/               theme.liquid document shell: header/footer container blocks + <main>
-snippets/             internal utilities (css-variables, image, meta-tags)
+snippets/             internal utilities (css-variables, image, meta-tags,
+                      icon, logo, scene, stock-pill, product-card)
 assets/               CSS, JavaScript, and other static assets
 ```

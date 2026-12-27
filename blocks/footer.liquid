@@ -1,28 +1,80 @@
 {% doc %}
-  Renders the theme's storefront footer: copyright line, footer menu,
-  and optional payment icons. Composed directly in layout/theme.liquid
-  so it appears on every page.
+  Renders the storefront footer from the design system's Footer: a deep band
+  with a wave top edge, the cream wordmark, a short blurb, a newsletter
+  signup, up to three menu columns titled by each menu's name, and a base
+  line with copyright and payment icons. Composed directly in
+  layout/theme.liquid so it appears on every page.
+
+  Self-contained: callers must leave the body empty.
+
+  @example
+  {% block 'footer' %}{% endblock %}
 {% enddoc %}
 
-<footer {{ block.shopify_attributes }}>
-  <div class="footer__copyright">
-    &copy;
-    {{ 'now' | date: '%Y' }}
-    {{ shop.name | link_to: routes.root_url }}, {{ powered_by_link }}
+<footer class="wca-footer wca-on-deep full-width" {{ block.shopify_attributes }}>
+  <svg class="wca-footer__wave" viewBox="0 0 1200 56" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    <path fill="currentColor" d="M0 28 Q 50 0 100 28 T 200 28 T 300 28 T 400 28 T 500 28 T 600 28 T 700 28 T 800 28 T 900 28 T 1000 28 T 1100 28 T 1200 28 V56 H0Z"/>
+  </svg>
+
+  <div class="wca-footer__inner">
+    <div>
+      {% render 'logo', variant: 'wordmark', height: 56 %}
+      <p class="wca-footer__blurb">{{ 'footer.blurb' | t }}</p>
+
+      {%- if block.settings.show_newsletter -%}
+        {%- form 'customer', id: 'wca-newsletter' -%}
+          <input type="hidden" name="contact[tags]" value="newsletter">
+          <div class="wca-input-wrap">
+            <label class="visually-hidden" for="wca-newsletter-email">{{ 'footer.email_label' | t }}</label>
+            <input
+              class="wca-input"
+              id="wca-newsletter-email"
+              type="email"
+              name="contact[email]"
+              autocomplete="email"
+              placeholder="{{ 'footer.email_placeholder' | t }}"
+              required
+            >
+            <button class="wca-btn wca-btn--lilypad" type="submit">{{ 'footer.join' | t }}</button>
+          </div>
+          {%- if form.posted_successfully? -%}
+            <p class="wca-footer__note" role="status">{{ 'footer.joined' | t }}</p>
+          {%- elsif form.errors -%}
+            <p class="wca-field__error" role="alert">{{ form.errors | default_errors }}</p>
+          {%- endif -%}
+        {%- endform -%}
+      {%- endif -%}
+    </div>
+
+    {%- for i in (1..3) -%}
+      {%- liquid
+        assign menu_key = 'menu_' | append: i
+        assign menu = block.settings[menu_key]
+      -%}
+      {%- if menu.links.size > 0 -%}
+        <div>
+          <h4 class="eyebrow">{{ menu.title | escape }}</h4>
+          <ul>
+            {%- for link in menu.links -%}
+              <li><a href="{{ link.url }}">{{ link.title | escape }}</a></li>
+            {%- endfor -%}
+          </ul>
+        </div>
+      {%- endif -%}
+    {%- endfor -%}
   </div>
 
-  <div class="footer__links">
-    {% for link in block.settings.menu.links %}
-      {{ link.title | link_to: link.url }}
-    {% endfor %}
-  </div>
-
-  <div class="footer__payment">
-    {% if block.settings.show_payment_icons %}
-      {% for type in shop.enabled_payment_types %}
-        {{ type | payment_type_svg_tag }}
-      {% endfor %}
-    {% endif %}
+  <div class="wca-footer__base">
+    <span>&copy; {{ 'now' | date: '%Y' }} {{ shop.name | link_to: routes.root_url }}. {{ 'footer.pricing_note' | t }}</span>
+    {%- if block.settings.show_payment_icons -%}
+      <span class="wca-footer__payment">
+        {%- for type in shop.enabled_payment_types -%}
+          {{ type | payment_type_svg_tag }}
+        {%- endfor -%}
+      </span>
+    {%- else -%}
+      <span>{{ 'footer.location' | t }}</span>
+    {%- endif -%}
   </div>
 </footer>
 
@@ -32,14 +84,31 @@
   "settings": [
     {
       "type": "link_list",
-      "id": "menu",
-      "label": "t:labels.menu"
+      "id": "menu_1",
+      "label": "t:labels.menu_1",
+      "default": "footer"
+    },
+    {
+      "type": "link_list",
+      "id": "menu_2",
+      "label": "t:labels.menu_2"
+    },
+    {
+      "type": "link_list",
+      "id": "menu_3",
+      "label": "t:labels.menu_3"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_newsletter",
+      "label": "t:labels.show_newsletter",
+      "default": true
     },
     {
       "type": "checkbox",
       "id": "show_payment_icons",
       "label": "t:labels.show_payment_icons",
-      "default": true
+      "default": false
     }
   ]
 }

@@ -1,5 +1,8 @@
 {% block 'container' %}
-  <h1>{{ page.title }}</h1>
-
-  {{ page.content }}
+  <div class="wca-section wca-prose">
+    {% block 'section-heading' %}
+      <h1>{{ page.title | escape }}</h1>
+    {% endblock %}
+    <div class="rte" style="margin-top: 32px;">{{ page.content }}</div>
+  </div>
 {% endblock %}

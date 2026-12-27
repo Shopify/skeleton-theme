@@ -1,37 +1,126 @@
+{%- liquid
+  assign current_variant = product.selected_or_first_available_variant
+  assign media_image = current_variant.featured_image | default: product.featured_image
+
+  assign stock_status = 'in'
+  assign stock_label = blank
+  if current_variant.available == false
+    assign stock_status = 'out'
+  elsif current_variant.inventory_management == 'shopify' and current_variant.inventory_policy == 'deny' and current_variant.inventory_quantity > 0 and current_variant.inventory_quantity <= 5
+    assign stock_status = 'low'
+    assign stock_label = 'stock.only_left' | t: count: current_variant.inventory_quantity
+  endif
+-%}
+
 {% block 'container' %}
-  <div class="product-images">
-    {% for image in product.images %}
-      {% render 'image', class: 'product-image', image: image %}
-    {% endfor %}
-  </div>
+  <div class="wca-section wca-product">
+    <div class="wca-product__media">
+      <div class="wca-product__main wca-arch">
+        {%- if media_image -%}
+          {{
+            media_image
+            | image_url: width: 1200, height: 1500, crop: 'center'
+            | image_tag: loading: 'eager', fetchpriority: 'high', sizes: '(min-width: 900px) 50vw, 100vw', widths: '400, 600, 800, 1000, 1200'
+          }}
+        {%- else -%}
+          {%- render 'scene', tone: 'dusk', id: product.id -%}
+        {%- endif -%}
+      </div>
 
-  <div class="product-info">
-    <h1>{{ product.title }}</h1>
-    <p>{{ product.price | money }}</p>
-    <p>{{ product.description }}</p>
-  </div>
+      {%- if product.images.size > 1 -%}
+        <div class="wca-product__thumbs">
+          {%- for image in product.images offset: 1 -%}
+            {{ image | image_url: width: 240, height: 240, crop: 'center' | image_tag: loading: 'lazy' }}
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </div>
 
-  <div class="product-form">
-    {% form 'product', product %}
-      {% assign current_variant = product.selected_or_first_available_variant %}
+    <div class="wca-product__info">
+      {%- if product.type != blank -%}
+        <span class="eyebrow wca-product__eyebrow">{{ product.type | escape }}</span>
+      {%- endif -%}
+      <h1>{{ product.title | escape }}</h1>
 
-      <select name="id">
-        {% for variant in product.variants %}
-          <option
-            value="{{ variant.id }}"
-            {% if variant == current_variant %}
-              selected="selected"
-            {% endif %}
-          >
-            {{ variant.title }} - {{ variant.price | money }}
-          </option>
-        {% endfor %}
-      </select>
+      <div class="wca-product__price">
+        <span class="wca-price">
+          {{- current_variant.price | money -}}
+          {%- if current_variant.compare_at_price > current_variant.price -%}
+            <s>{{ current_variant.compare_at_price | money }}</s>
+          {%- endif -%}
+        </span>
+        {%- if current_variant.compare_at_price > current_variant.price -%}
+          <span class="wca-badge wca-badge--mallow">{{ 'products.sale' | t }}</span>
+        {%- endif -%}
+        {% render 'stock-pill', status: stock_status, label: stock_label %}
+      </div>
 
-      <input type="text" name="quantity" min="1" value="1">
+      <div class="wca-product__form">
+        {% form 'product', product %}
+          <div class="wca-stack" style="gap: 16px;">
+            {%- if product.has_only_default_variant -%}
+              <input type="hidden" name="id" value="{{ current_variant.id }}">
+            {%- else -%}
+              <label class="wca-field" for="wca-variant">
+                <span class="wca-field__label">{{ 'products.variant' | t }}</span>
+                <select class="wca-input wca-select" id="wca-variant" name="id">
+                  {%- for variant in product.variants -%}
+                    <option
+                      value="{{ variant.id }}"
+                      {% if variant == current_variant %}
+                        selected="selected"
+                      {% endif %}
+                      {% unless variant.available %}
+                        disabled
+                      {% endunless %}
+                    >
+                      {{- variant.title | escape }} · {{ variant.price | money -}}
+                    </option>
+                  {%- endfor -%}
+                </select>
+              </label>
+            {%- endif -%}
 
-      <input type="submit" value="Add to cart">
-      {{ form | payment_button }}
-    {% endform %}
+            <div class="wca-product__buy">
+              <div class="wca-step" role="group" aria-label="{{ 'products.quantity' | t }}" data-wca-stepper>
+                <button type="button" data-step="-1" aria-label="{{ 'products.decrease' | t }}">
+                  {%- render 'icon', name: 'minus', size: 16 -%}
+                </button>
+                <input type="number" name="quantity" value="1" min="1" inputmode="numeric" aria-label="{{ 'products.quantity' | t }}">
+                <button type="button" data-step="1" aria-label="{{ 'products.increase' | t }}">
+                  {%- render 'icon', name: 'plus', size: 16 -%}
+                </button>
+              </div>
+
+              <button
+                class="wca-btn wca-btn--primary wca-btn--lg"
+                type="submit"
+                {% unless current_variant.available %}
+                  disabled
+                {% endunless %}
+              >
+                {%- if current_variant.available -%}
+                  {% render 'icon', name: 'cart', size: 18 %}
+                  {{- 'products.add_to_cart' | t -}}
+                {%- else -%}
+                  {{- 'stock.out' | t -}}
+                {%- endif -%}
+              </button>
+            </div>
+
+            {{ form | payment_button }}
+          </div>
+        {% endform %}
+      </div>
+
+      {% block 'callout', tone: 'info' %}
+        <p class="wca-callout__title">{{ 'products.shipping_title' | t }}</p>
+        <p>{{ 'products.shipping_body' | t }}</p>
+      {% endblock %}
+
+      {%- if product.description != blank -%}
+        <div class="wca-product__desc rte">{{ product.description }}</div>
+      {%- endif -%}
+    </div>
   </div>
 {% endblock %}

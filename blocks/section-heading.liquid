@@ -1,0 +1,27 @@
+{% doc %}
+  Section opener from the design system: a mono eyebrow with a short rule,
+  then the display headline and one lead sentence, all supplied by the
+  caller. Takes lilypad and on-deep colours inside a .wca-on-deep band.
+
+  @param {string} content - An optional <span class="eyebrow wca-sh__eyebrow">,
+    the headline (h1 or h2) and an optional lead <p>.
+  @param {string} [align] - 'left' (default) or 'center'.
+
+  @example
+  {% block 'section-heading' %}
+    <span class="eyebrow wca-sh__eyebrow">Start here</span>
+    <h2>Two kits, everything in the box</h2>
+    <p>Tank, filter, heater and plants.</p>
+  {% endblock %}
+{% enddoc %}
+
+<div class="wca-sh{% if align == 'center' %} wca-sh--center{% endif %}" {{ block.shopify_attributes }}>
+  {{ content }}
+</div>
+
+{% schema %}
+{
+  "name": "t:general.section_heading",
+  "settings": []
+}
+{% endschema %}

@@ -1,28 +1,29 @@
 {% block 'container' %}
-  <h1>{{ collection.title }}</h1>
+  <div class="wca-section">
+    {% block 'section-heading' %}
+      <span class="eyebrow wca-sh__eyebrow">{{ 'collections.eyebrow' | t }}</span>
+      <h1>{{ collection.title | escape }}</h1>
+      {%- if collection.description != blank -%}
+        <div class="rte">{{ collection.description }}</div>
+      {%- endif -%}
+    {% endblock %}
 
-  <div class="collection-products">
-    {% paginate collection.products by 20 %}
-      {% for product in collection.products %}
-        <div class="collection-product">
-          {% if product.featured_image %}
-            {% render 'image',
-              class: 'collection-product__image',
-              image: product.featured_image,
-              url: product.url,
-              width: 400,
-              height: 400,
-              crop: 'center'
-            %}
-          {% endif %}
-          <div class="collection-product__content">
-            <p>{{ product.title | escape | link_to: product.url }}</p>
-            <p>{{ product.price | money }}</p>
-          </div>
-        </div>
-      {% endfor %}
+    {% paginate collection.products by 24 %}
+      <div class="wca-grid wca-grid--top">
+        {%- assign tones = 'dusk,tannin,tide,bone' | split: ',' -%}
+        {%- for product in collection.products -%}
+          {%- assign tone_index = forloop.index0 | modulo: 4 -%}
+          {% render 'product-card', product: product, tone: tones[tone_index] %}
+        {%- else -%}
+          <p>{{ 'collections.empty' | t }}</p>
+        {%- endfor -%}
+      </div>
 
-      {{ paginate | default_pagination }}
+      {%- if paginate.pages > 1 -%}
+        <nav class="wca-pagination" aria-label="{{ 'general.pagination' | t }}">
+          {{- paginate | default_pagination: previous: '←', next: '→' -}}
+        </nav>
+      {%- endif -%}
     {% endpaginate %}
   </div>
 {% endblock %}

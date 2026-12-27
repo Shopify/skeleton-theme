@@ -1,0 +1,67 @@
+{% doc %}
+  Product tile with a billabong-arch image frame (full-radius top, rounded
+  bottom), a mono price and a real stock state. Products without a featured
+  image show the placeholder scene in the given tone.
+
+  @param {product} product - The product to show.
+  @param {string} [tone] - Placeholder tone when there is no image: dusk, tannin, tide or bone.
+
+  @example
+  {% render 'product-card', product: product, tone: 'tide' %}
+{% enddoc %}
+
+{%- liquid
+  assign variant = product.selected_or_first_available_variant
+  assign eyebrow = product.type
+
+  assign stock_status = 'in'
+  assign stock_label = blank
+  if product.available == false
+    assign stock_status = 'out'
+  elsif variant.inventory_management == 'shopify' and variant.inventory_policy == 'deny' and variant.inventory_quantity > 0 and variant.inventory_quantity <= 5
+    assign stock_status = 'low'
+    assign stock_label = 'stock.only_left' | t: count: variant.inventory_quantity
+  endif
+
+  assign on_sale = false
+  if product.compare_at_price > product.price
+    assign on_sale = true
+  endif
+-%}
+
+<a class="wca-card wca-focus" href="{{ product.url }}">
+  <div class="wca-card__media wca-arch">
+    {%- if on_sale -%}
+      <span class="wca-card__flag"><span class="wca-badge wca-badge--mallow">{{ 'products.sale' | t }}</span></span>
+    {%- endif -%}
+    {%- if product.featured_image -%}
+      {{
+        product.featured_image
+        | image_url: width: 800, height: 1000, crop: 'center'
+        | image_tag: loading: 'lazy', sizes: '(min-width: 1100px) 300px, (min-width: 820px) 33vw, 50vw', widths: '300, 400, 600, 800', alt: product.featured_image.alt
+      }}
+    {%- else -%}
+      {%- render 'scene', tone: tone, id: product.id -%}
+    {%- endif -%}
+  </div>
+  <div class="wca-card__body">
+    {%- if eyebrow != blank -%}
+      <span class="eyebrow" style="color: var(--tide);">{{ eyebrow | escape }}</span>
+    {%- endif -%}
+    <h3 class="wca-card__title">{{ product.title | escape }}</h3>
+    <div class="wca-card__row">
+      <span class="wca-price">
+        {%- if product.price_varies -%}
+          {%- assign price_min = product.price_min | money -%}
+          {{ 'products.from_price' | t: price: price_min }}
+        {%- else -%}
+          {{ product.price | money }}
+        {%- endif -%}
+        {%- if on_sale -%}
+          <s>{{ product.compare_at_price | money }}</s>
+        {%- endif -%}
+      </span>
+      {%- render 'stock-pill', status: stock_status, label: stock_label -%}
+    </div>
+  </div>
+</a>

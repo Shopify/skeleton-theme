@@ -1,45 +1,85 @@
 {% doc %}
-  Renders the theme's storefront header: shop title, main menu,
-  customer account entry, and cart link. Composed directly in
-  layout/theme.liquid so it wraps every page.
+  Renders the storefront header from the design system's NavBar: a deep
+  announcement strip, then a sticky raised bar with the logo lockup, the
+  main menu as pill links, and search, account and cart controls. On small
+  screens the menu collapses behind a toggle (assets/wca.js). Composed
+  directly in layout/theme.liquid so it wraps every page.
+
+  Self-contained: callers must leave the body empty.
+
+  @example
+  {% block 'header' %}{% endblock %}
 {% enddoc %}
 
-<header {{ block.shopify_attributes }}>
-  <h2 class="header__title">
-    {{ shop.name | link_to: routes.root_url }}
-  </h2>
+<div class="full-width" {{ block.shopify_attributes }}>
+  {%- if block.settings.show_announcement -%}
+    <div class="wca-announce eyebrow">{{ 'header.announcement' | t }}</div>
+  {%- endif -%}
 
-  <div class="header__menu">
-    {% for link in block.settings.menu.links %}
-      {{ link.title | link_to: link.url }}
-    {% endfor %}
-  </div>
+  <header class="wca-nav">
+    <button
+      class="wca-icon-btn wca-nav__toggle"
+      type="button"
+      aria-controls="wca-primary-nav"
+      aria-expanded="false"
+      aria-label="{{ 'header.menu' | t }}"
+      data-wca-nav-toggle
+    >
+      {% render 'icon', name: 'menu', size: 22 %}
+    </button>
 
-  <div class="header__icons">
-    {% if shop.customer_accounts_enabled %}
-      <shopify-account menu="{{ block.settings.customer_account_menu }}">
-        {{ 'icon-account.svg' | inline_asset_content }}
-      </shopify-account>
-    {% endif %}
+    {% render 'logo', variant: 'lockup', height: 48, url: routes.root_url %}
 
-    <a href="{{ routes.cart_url }}">
-      {% if cart.item_count > 0 %}
-        <sup>{{ cart.item_count }}</sup>
-      {% endif %}
+    <nav class="wca-nav__links" id="wca-primary-nav" aria-label="{{ 'header.primary_nav' | t }}">
+      {%- for link in block.settings.menu.links -%}
+        <a
+          class="wca-nav__link wca-focus"
+          href="{{ link.url }}"
+          {% if link.current or link.child_current %}
+            aria-current="page"
+          {% endif %}
+        >
+          {{- link.title | escape -}}
+        </a>
+      {%- endfor -%}
+    </nav>
 
-      {{ 'icon-cart.svg' | inline_asset_content }}
-    </a>
-  </div>
-</header>
+    <div class="wca-nav__tools">
+      <a class="wca-icon-btn" href="{{ routes.search_url }}" aria-label="{{ 'header.search' | t }}">
+        {% render 'icon', name: 'search', size: 22 %}
+      </a>
+
+      {%- if shop.customer_accounts_enabled -%}
+        <shopify-account menu="{{ block.settings.customer_account_menu }}">
+          {% render 'icon', name: 'user', size: 22 %}
+        </shopify-account>
+      {%- endif -%}
+
+      <a class="wca-icon-btn" href="{{ routes.cart_url }}" aria-label="{{ 'header.cart_count' | t: count: cart.item_count }}">
+        {% render 'icon', name: 'cart', size: 22 %}
+        {%- if cart.item_count > 0 -%}
+          <span class="wca-icon-btn__count" aria-hidden="true">{{ cart.item_count }}</span>
+        {%- endif -%}
+      </a>
+    </div>
+  </header>
+</div>
 
 {% schema %}
 {
   "name": "t:general.header",
   "settings": [
     {
+      "type": "checkbox",
+      "id": "show_announcement",
+      "label": "t:labels.show_announcement",
+      "default": true
+    },
+    {
       "type": "link_list",
       "id": "menu",
-      "label": "t:labels.menu"
+      "label": "t:labels.menu",
+      "default": "main-menu"
     },
     {
       "type": "link_list",

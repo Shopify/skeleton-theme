@@ -1,0 +1,79 @@
+{% doc %}
+  Renders one of the design system's 21 stroke icons as inline SVG on a 24px
+  grid, 1.75px stroke, round caps and joins, inheriting currentColor.
+  Always decorative: pair it with visible text or an aria-label on the control.
+
+  @param {string} name - Icon name: search, cart, user, menu, close, plus,
+    minus, check, arrow-right, arrow-up-right, chevron-down, droplet, leaf,
+    thermometer, truck, heart, info, alert, star, filter, fish.
+  @param {number} [size] - Width and height in pixels. Default: 20.
+  @param {number} [stroke] - Stroke width. Default: 1.75.
+  @param {string} [class] - Extra classes for the svg element.
+
+  @example
+  {% render 'icon', name: 'cart', size: 22 %}
+{% enddoc %}
+
+{%- liquid
+  assign size = size | default: 20
+  assign stroke = stroke | default: 1.75
+-%}
+
+<svg
+  class="wca-icon {{ class }}"
+  width="{{ size }}"
+  height="{{ size }}"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="{{ stroke }}"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+>
+  {%- case name -%}
+    {%- when 'search' -%}
+      <circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>
+    {%- when 'cart' -%}
+      <path d="M3 4h2.2l2 11h10.2l2-8H6.4"/><circle cx="9" cy="19.5" r="1.3"/><circle cx="17" cy="19.5" r="1.3"/>
+    {%- when 'user' -%}
+      <circle cx="12" cy="8" r="4"/><path d="M4.5 20c.8-4 3.8-6 7.5-6s6.7 2 7.5 6"/>
+    {%- when 'menu' -%}
+      <path d="M4 7h16M4 12h16M4 17h10"/>
+    {%- when 'close' -%}
+      <path d="M6 6l12 12M18 6L6 18"/>
+    {%- when 'plus' -%}
+      <path d="M12 5v14M5 12h14"/>
+    {%- when 'minus' -%}
+      <path d="M5 12h14"/>
+    {%- when 'check' -%}
+      <path d="M5 12.5l4.5 4.5L19 7.5"/>
+    {%- when 'arrow-right' -%}
+      <path d="M4 12h16M14 6l6 6-6 6"/>
+    {%- when 'arrow-up-right' -%}
+      <path d="M7 17L17 7M8 7h9v9"/>
+    {%- when 'chevron-down' -%}
+      <path d="M6 9l6 6 6-6"/>
+    {%- when 'droplet' -%}
+      <path d="M12 3.5c3.5 4.2 6 7.2 6 10.3A6 6 0 0 1 6 13.8c0-3.1 2.5-6.1 6-10.3z"/>
+    {%- when 'leaf' -%}
+      <path d="M5 19c0-8 5-14 15-14 0 10-6 15-14 15"/><path d="M5 19c3-4 6-7 10-9"/>
+    {%- when 'thermometer' -%}
+      <path d="M10 14.2V5a2 2 0 0 1 4 0v9.2a4 4 0 1 1-4 0z"/><path d="M12 9v7"/>
+    {%- when 'truck' -%}
+      <path d="M3 6h11v10H3zM14 9h4l3 3.5V16h-7"/><circle cx="7.5" cy="17.5" r="1.8"/><circle cx="17.5" cy="17.5" r="1.8"/>
+    {%- when 'heart' -%}
+      <path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/>
+    {%- when 'info' -%}
+      <circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.8v.1"/>
+    {%- when 'alert' -%}
+      <path d="M12 4l9 16H3z"/><path d="M12 10v4.5M12 17.4v.1"/>
+    {%- when 'star' -%}
+      <path d="M12 4l2.5 5.2 5.7.8-4.1 4 1 5.7L12 17l-5.1 2.7 1-5.7-4.1-4 5.7-.8z"/>
+    {%- when 'filter' -%}
+      <path d="M4 6h16M7 12h10M10 18h4"/>
+    {%- when 'fish' -%}
+      <path d="M3 12c3-5 8-6 12-3l6-3v12l-6-3c-4 3-9 2-12-3z"/><path d="M8 11.2v.1"/>
+  {%- endcase -%}
+</svg>

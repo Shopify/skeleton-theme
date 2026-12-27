@@ -1,0 +1,39 @@
+{% doc %}
+  Renders the supplied Willow Current Aquatics logo artwork, never redrawn.
+  The lockup pairs the cream mark disc with the stacked wordmark and swaps
+  to the cream wordmark on deep grounds and in the dusk theme.
+
+  @param {string} [variant] - 'lockup' (default, header) or 'wordmark' (footer, deep bands).
+  @param {number} [height] - Height in pixels. Default: 48.
+  @param {string} [url] - Link destination. When absent the logo is not a link.
+
+  @example
+  {% render 'logo', variant: 'lockup', height: 48, url: routes.root_url %}
+{% enddoc %}
+
+{%- liquid
+  assign variant = variant | default: 'lockup'
+  assign height = height | default: 48
+  assign word_height = height | times: 0.72 | round
+  if url
+    assign wrapper = 'a'
+  else
+    assign wrapper = 'span'
+  endif
+-%}
+
+<{{ wrapper }}
+  class="wca-logo{% if variant == 'lockup' %} wca-logo--lockup{% endif %}"
+  style="height: {{ height }}px; --wca-logo-h: {{ word_height }}px;"
+  {% if url %}
+    href="{{ url }}"
+  {% endif %}
+>
+  {%- if variant == 'lockup' -%}
+    <img src="{{ 'wca-mark-disc.png' | asset_url }}" alt="" width="320" height="320">
+    <img class="wca-logo__word wca-logo__w-deep" src="{{ 'wca-wordmark-deep.png' | asset_url }}" alt="{{ shop.name | escape }}" width="740" height="144">
+  {%- else -%}
+    <img class="wca-logo__w-deep" src="{{ 'wca-wordmark-deep.png' | asset_url }}" alt="{{ shop.name | escape }}" width="740" height="144">
+  {%- endif -%}
+  <img class="{% if variant == 'lockup' %}wca-logo__word {% endif %}wca-logo__w-cream" src="{{ 'wca-wordmark-cream.png' | asset_url }}" alt="" aria-hidden="true" width="740" height="144">
+</{{ wrapper }}>

@@ -17,7 +17,14 @@
     "checkout": "Checkout",
     "title": "Cart",
     "update": "Update",
-    "remove": "Remove"
+    "remove": "Remove",
+    "empty": "Your cart is empty.",
+    "continue": "Shop the kits",
+    "product": "Product",
+    "quantity": "Quantity",
+    "total": "Total",
+    "subtotal": "Subtotal",
+    "taxes_note": "Prices include GST. Shipping is calculated at checkout."
   },
   "customers": {
     "login": {
@@ -28,7 +35,9 @@
     }
   },
   "collections": {
-    "title": "Collections"
+    "title": "Collections",
+    "eyebrow": "Shop",
+    "empty": "Nothing in this collection yet."
   },
   "gift_card": {
     "add_to_apple_wallet": "Add to Apple Wallet",
@@ -66,6 +75,99 @@
     "placeholder": "Search articles, pages, or products",
     "submit": "Search",
     "no_results_html": "No results found for {{ terms }}",
-    "results_for_html": "{{ count }} results found for {{ terms }}"
+    "results_for_html": "{{ count }} results found for {{ terms }}",
+    "type_article": "Guide",
+    "type_page": "Page"
+  },
+  "general": {
+    "pagination": "Pagination"
+  },
+  "header": {
+    "announcement": "Livestock and plants ship early in the week",
+    "menu": "Menu",
+    "primary_nav": "Primary",
+    "search": "Search",
+    "cart_count": {
+      "one": "Cart, {{ count }} item",
+      "other": "Cart, {{ count }} items"
+    }
+  },
+  "footer": {
+    "blurb": "Balanced freshwater ecosystems, boxed up and sent from Sydney.",
+    "email_label": "Email address",
+    "email_placeholder": "you@email.com",
+    "join": "Join",
+    "joined": "Thanks. You're on the list.",
+    "pricing_note": "Prices in AUD, incl. GST.",
+    "location": "Online only. Sydney, NSW."
+  },
+  "stock": {
+    "in": "In stock",
+    "low": "Low stock",
+    "out": "Sold out",
+    "pre": "Pre-order",
+    "only_left": {
+      "one": "Only {{ count }} left",
+      "other": "Only {{ count }} left"
+    }
+  },
+  "products": {
+    "sale": "Sale",
+    "from_price": "From {{ price }}",
+    "variant": "Option",
+    "quantity": "Quantity",
+    "decrease": "Decrease",
+    "increase": "Increase",
+    "add_to_cart": "Add to cart",
+    "shipping_title": "Ships early in the week",
+    "shipping_body": "We dispatch livestock and plants Monday to Wednesday, so nothing sits in a depot over a weekend."
+  },
+  "home": {
+    "hero": {
+      "eyebrow": "Freshwater ecosystems, Sydney",
+      "title_html": "Still water that <em>looks after itself.</em>",
+      "lead": "Complete planted-tank kits, built like a billabong: balanced, quiet and hard to get wrong.",
+      "cta": "Shop the kits",
+      "cta_secondary": "How a kit works",
+      "spec_1_value": "20 L",
+      "spec_1_label": "Nano kit volume",
+      "spec_2_value": "6.8",
+      "spec_2_label": "Target pH",
+      "spec_3_value": "24 C",
+      "spec_3_label": "Steady temperature"
+    },
+    "kits": {
+      "eyebrow": "Start here",
+      "title": "Two kits, everything in the box",
+      "lead": "Tank, filter, heater, substrate, hardscape and a matched plant set, packed so a beginner can build it in an afternoon."
+    },
+    "features": {
+      "plants_title": "Matched plants",
+      "plants_body": "Species chosen to share the same light and water.",
+      "heat_title": "Steady heat",
+      "heat_body": "A heater sized to the tank, with a thermometer.",
+      "cycle_title": "Cycle guidance",
+      "cycle_body": "Test kit and a week-by-week guide to a settled tank.",
+      "shipping_title": "Packed to travel",
+      "shipping_body": "Dispatched early in the week, never over a weekend."
+    },
+    "care": {
+      "eyebrow": "Care ranges",
+      "title": "Know the water",
+      "lead": "Every species page lists the range it is happiest in.",
+      "callout_title": "Cycle first",
+      "callout_body": "Run the filter for three weeks before adding livestock.",
+      "faq_1_q": "How long until I can add livestock?",
+      "faq_1_a": "Three to four weeks for the filter to mature.",
+      "faq_2_q": "Can I add fish later?",
+      "faq_2_a": "Yes, slowly, once ammonia and nitrite read zero.",
+      "faq_3_q": "When do orders ship?",
+      "faq_3_a": "We dispatch Monday to Wednesday so livestock and plants are never stuck over a weekend."
+    },
+    "match": {
+      "eyebrow": "Not sure which kit?",
+      "title": "Tell us your space and we will match it.",
+      "cta": "Get a recommendation"
+    }
   }
 }

@@ -1,46 +1,61 @@
 {% block 'container' %}
-  <h1>{{ 'search.title' | t }}</h1>
+  <div class="wca-section">
+    {% block 'section-heading' %}
+      <h1>{{ 'search.title' | t }}</h1>
+    {% endblock %}
 
-  <form action="{{ routes.search_url }}" method="get" role="search">
-    <input
-      type="search"
-      size="50"
-      name="q"
-      value="{{ search.terms | escape }}"
-      placeholder="{{ 'search.placeholder' | t }}"
-    >
-    <button type="submit">{{ 'search.submit' | t }}</button>
-  </form>
+    <form class="wca-search" action="{{ routes.search_url }}" method="get" role="search">
+      <label class="visually-hidden" for="wca-search-q">{{ 'search.title' | t }}</label>
+      <input
+        class="wca-input"
+        id="wca-search-q"
+        type="search"
+        name="q"
+        value="{{ search.terms | escape }}"
+        placeholder="{{ 'search.placeholder' | t }}"
+      >
+      <button class="wca-btn wca-btn--inverse" type="submit">
+        {%- render 'icon', name: 'search', size: 18 -%}
+        {{- 'search.submit' | t -}}
+      </button>
+    </form>
 
-  {% if search.performed %}
-    {% if search.results_count == 0 %}
-      <p>{{ 'search.no_results_html' | t: terms: search.terms }}</p>
-    {% else %}
-      <p>{{ 'search.results_for_html' | t: terms: search.terms, count: search.results_count }}</p>
+    {%- if search.performed -%}
+      {%- if search.results_count == 0 -%}
+        <p style="margin-top: 32px;">{{ 'search.no_results_html' | t: terms: search.terms }}</p>
+      {%- else -%}
+        <p style="margin-top: 32px; color: var(--ink-muted);">{{ 'search.results_for_html' | t: terms: search.terms, count: search.results_count }}</p>
 
-      <div class="search-results">
-        {% paginate search.results by 20 %}
-          {% # Search result items may be an article, a page, or a product. %}
-          {% for result in search.results %}
-            <div class="search-result">
-              {% assign featured_image = result.featured_image | default: result.image %}
-              {% if featured_image %}
-                {% render 'image', class: 'search-result__image', image: featured_image, url: result.url, width: 400 %}
-              {% endif %}
-              <div class="search-result__content">
-                <p>
-                  {{ result.title | link_to: result.url }}
-                  {% if result.price %}
-                    {{ result.price | money_with_currency }}
-                  {% endif %}
-                </p>
-              </div>
-            </div>
-          {% endfor %}
+        {% paginate search.results by 24 %}
+          <div class="wca-grid wca-grid--top">
+            {%- assign tones = 'dusk,tannin,tide,bone' | split: ',' -%}
+            {%- for result in search.results -%}
+              {%- if result.object_type == 'product' -%}
+                {%- assign tone_index = forloop.index0 | modulo: 4 -%}
+                {% render 'product-card', product: result, tone: tones[tone_index] %}
+              {%- else -%}
+                <a class="wca-result wca-focus" href="{{ result.url }}">
+                  <span class="eyebrow" style="color: var(--tide);">
+                    {%- if result.object_type == 'article' -%}
+                      {{- 'search.type_article' | t -}}
+                    {%- else -%}
+                      {{- 'search.type_page' | t -}}
+                    {%- endif -%}
+                  </span>
+                  <h3>{{ result.title | escape }}</h3>
+                  <p class="body-sm" style="color: var(--ink-muted);">{{ result.content | strip_html | truncatewords: 20 }}</p>
+                </a>
+              {%- endif -%}
+            {%- endfor -%}
+          </div>
 
-          {{ paginate | default_pagination }}
+          {%- if paginate.pages > 1 -%}
+            <nav class="wca-pagination" aria-label="{{ 'general.pagination' | t }}">
+              {{- paginate | default_pagination: previous: '←', next: '→' -}}
+            </nav>
+          {%- endif -%}
         {% endpaginate %}
-      </div>
-    {% endif %}
-  {% endif %}
+      {%- endif -%}
+    {%- endif -%}
+  </div>
 {% endblock %}

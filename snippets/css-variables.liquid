@@ -1,18 +1,18 @@
-{% style %}
-  {% # Loads all font variantions with display: swap %}
-  {{ settings.type_primary_font | font_face: font_display: 'swap' }}
-  {{ settings.type_primary_font | font_modify: 'weight', 'bold' | font_face: font_display: 'swap' }}
-  {{ settings.type_primary_font | font_modify: 'weight', 'bold' | font_modify: 'style', 'italic' | font_face: font_display: 'swap' }}
-  {{ settings.type_primary_font | font_modify: 'style', 'italic' | font_face: font_display: 'swap' }}
+{% doc %}
+  Maps the skeleton's base variables onto the Willow Current Aquatics
+  tokens in assets/wca-tokens.css, so critical.css and base.css pick up
+  the brand surface, ink, fonts and layout without their own copies.
+{% enddoc %}
 
+{% style %}
   :root {
-    --font-primary--family: {{ settings.type_primary_font.family }}, {{ settings.type_primary_font.fallback_families }};
-    --font-primary--style: {{ settings.type_primary_font.style }};
-    --font-primary--weight: {{ settings.type_primary_font.weight }};
+    --font-primary--family: var(--font-sans);
+    --font-primary--style: normal;
+    --font-primary--weight: 400;
     --page-width: {{ settings.max_page_width }};
     --page-margin: {{ settings.min_page_margin }}px;
-    --color-background: {{ settings.background_color }};
-    --color-foreground: {{ settings.foreground_color }};
-    --style-border-radius-inputs: {{ settings.input_corner_radius }}px;
+    --color-background: var(--surface);
+    --color-foreground: var(--ink);
+    --style-border-radius-inputs: var(--radius-md);
   }
 {% endstyle %}
